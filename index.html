@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÔN THI ĐIỀU DƯỠNG - Lê Chí Thanh</title>
+    <style>
+        :root {
+            --blue: #0056b3;
+            --yellow: #ffcc00;
+            --white: #ffffff;
+            --light-blue: #e3f2fd;
+            --dark: #333;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f4f4f4; color: var(--dark); }
+
+        /* HEADER */
+        header { background-color: var(--blue); color: var(--white); padding: 30px 10px; text-align: center; border-bottom: 6px solid var(--yellow); }
+        header h1 { margin: 0; font-size: 2.5em; text-transform: uppercase; }
+        header p { margin: 5px 0 0; font-size: 1.1em; color: var(--yellow); font-weight: bold; }
+
+        /* NAVIGATION */
+        nav { background: var(--white); display: flex; justify-content: center; padding: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        nav button { background: none; border: none; padding: 12px 20px; margin: 0 5px; cursor: pointer; font-weight: bold; color: var(--blue); border-radius: 5px; transition: 0.3s; }
+        nav button:hover, nav button.active { background-color: var(--yellow); color: #000; }
+
+        .container { max-width: 1000px; margin: 20px auto; background: var(--white); padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); min-height: 600px; }
+        .section { display: none; }
+        .active-section { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+        /* MINDMAP ĐIỀU DƯỠNG */
+        .mindmap { display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .node-root { background: var(--blue); color: white; padding: 20px 40px; border-radius: 50px; font-weight: bold; border: 4px solid var(--yellow); margin-bottom: 40px; }
+        .branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; width: 100%; }
+        .branch-box { background: var(--light-blue); padding: 15px; border-radius: 10px; border-left: 5px solid var(--blue); }
+        .branch-box h3 { margin-top: 0; color: var(--blue); border-bottom: 1px solid #ccc; font-size: 1.1em; }
+
+        /* TRẮC NGHIỆM & KHO CÂU HỎI */
+        .quiz-ui { border: 2px solid var(--light-blue); padding: 25px; border-radius: 12px; }
+        .quiz-header { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 20px; border-bottom: 2px solid var(--yellow); padding-bottom: 10px; }
+        .timer { color: red; font-size: 1.2em; }
+        .opt-btn { display: block; width: 100%; padding: 15px; margin: 10px 0; text-align: left; border: 2px solid #eee; background: #fff; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+        .opt-btn:hover { background: #fffde7; }
+        .opt-btn.selected { background: var(--yellow); border-color: orange; font-weight: bold; }
+        .bank-item { padding: 15px; border-bottom: 1px solid #eee; }
+        .ans-text { color: green; font-weight: bold; margin-top: 5px; }
+        .subject-tag { font-size: 0.8em; background: var(--blue); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 5px; }
+        .btn-action { background: var(--blue); color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-action:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ÔN THI ĐIỀU DƯỠNG</h1>
+    <p>Lê Chí Thanh</p>
+</header>
+
+<nav>
+    <button onclick="nav('home')" id="btn-home" class="active">Trang Chủ</button>
+    <button onclick="nav('map')">Bản Đồ Ngành Điều Dưỡng</button>
+    <button onclick="nav('quiz')">Trắc Nghiệm Ôn Tập</button>
+    <button onclick="nav('bank')">Kho Câu Hỏi - Đáp Án</button>
+</nav>
+
+<div class="container">
+    <div id="home" class="section active-section">
+        <h2 style="color: var(--blue);">Chào mừng Điều dưỡng tương lai!</h2>
+        <p>Hệ thống hỗ trợ ôn tập kiến thức chuyên ngành Điều dưỡng dành riêng cho Lê Chí Thanh. Dữ liệu tập trung vào Chăm sóc sức khỏe người già, Nghiên cứu khoa học và Y tế cộng đồng.</p>
+        <div style="text-align: center; margin-top: 40px;">
+            <img src="https://img.freepik.com/free-vector/nurses-concept-illustration_114360-1011.jpg" width="300">
+            <p><i>"Điều dưỡng không chỉ là một công việc, đó là sứ mệnh chăm sóc và thấu hiểu."</i></p>
+        </div>
+    </div>
+
+    <div id="map" class="section">
+        <h2 style="text-align:center; color: var(--blue);">Bản Đồ Nghề Nghiệp Điều Dưỡng</h2>
+        <div class="mindmap">
+            <div class="node-root">CỬ NHÂN ĐIỀU DƯỠNG</div>
+            <div class="branches">
+                <div class="branch-box">
+                    <h3>Điều Dưỡng Lâm Sàng</h3>
+                    <ul>
+                        <li>Hồi sức cấp cứu (ICU)</li>
+                        <li>Ngoại khoa & Phòng mổ</li>
+                        <li>Nội khoa & Nhi khoa</li>
+                    </ul>
+                </div>
+                <div class="branch-box">
+                    <h3>Điều Dưỡng Cộng Đồng</h3>
+                    <ul>
+                        <li>Trạm y tế xã/phường</li>
+                        <li>Tiêm chủng mở rộng</li>
+                        <li>Giáo dục sức khỏe gia đình</li>
+                    </ul>
+                </div>
+                <div class="branch-box">
+                    <h3>Quản Lý & Đào Tạo</h3>
+                    <ul>
+                        <li>Điều dưỡng trưởng khoa</li>
+                        <li>Giảng viên trường Y Dược</li>
+                        <li>Quản lý chất lượng bệnh viện</li>
+                    </ul>
+                </div>
+                <div class="branch-box">
+                    <h3>NCKH & Chuyên Sâu</h3>
+                    <ul>
+                        <li>Nghiên cứu khoa học điều dưỡng</li>
+                        <li>Chăm sóc giảm nhẹ</li>
+                        <li>Điều dưỡng lão khoa (Người già)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz" class="section">
+        <div id="quiz-start" style="text-align: center; padding: 50px;">
+            <h3>Bắt đầu ôn tập tổng hợp</h3>
+            <p>Lấy ngẫu nhiên 25 câu hỏi | Thời gian: 30 phút</p>
+            <button class="btn-action" onclick="startQuiz()">BẮT ĐẦU NGAY</button>
+        </div>
+        <div id="quiz-content" style="display: none;">
+            <div class="quiz-ui">
+                <div class="quiz-header">
+                    <div>Câu số: <span id="q-number">1</span>/25</div>
+                    <div class="timer" id="timer">30:00</div>
+                </div>
+                <div id="q-container"></div>
+                <div style="display:flex; justify-content: space-between; margin-top: 20px;">
+                    <button class="btn-action" id="prev-btn" style="background:#666" onclick="changeQ(-1)">Quay lại</button>
+                    <button class="btn-action" id="next-btn" onclick="changeQ(1)">Câu tiếp</button>
+                    <button class="btn-action" id="submit-btn" style="background:green; display:none" onclick="finishQuiz()">Nộp bài</button>
+                </div>
+            </div>
+        </div>
+        <div id="quiz-result" style="display: none; text-align: center; padding: 30px;">
+            <h2 id="score-display"></h2>
+            <div id="advice-display" style="background: var(--light-blue); padding: 20px; border-radius: 10px; margin: 20px 0;"></div>
+            <button class="btn-action" onclick="startQuiz()">Làm đề ngẫu nhiên khác</button>
+        </div>
+    </div>
+
+    <div id="bank" class="section">
+        <h2 style="color: var(--blue);">Toàn bộ Ngân hàng Câu hỏi (50 câu)</h2>
+        <div id="bank-list"></div>
+    </div>
+</div>
+
+<script>
+    // DỮ LIỆU 50 CÂU HỎI
+    const data = [
+        // Lão khoa (1-18)
+        { s: "Lão khoa", q: "Theo WHO, người cao tuổi là người từ bao nhiêu tuổi?", o: ["75-90", "60-74", "65-75", "80-95"], c: 1 },
+        { s: "Lão khoa", q: "Người già sống lâu là người có độ tuổi > bao nhiêu?", o: ["70", "80", "90", "100"], c: 2 },
+        { s: "Lão khoa", q: "Ngày quốc tế người cao tuổi là ngày nào?", o: ["1/10", "20/10", "1/12", "27/2"], c: 0 },
+        { s: "Lão khoa", q: "Người cao tuổi Việt Nam được hưởng trợ cấp xã hội từ bao nhiêu tuổi?", o: ["70", "75", "80", "85"], c: 2 },
+        { s: "Lão khoa", q: "Tỷ lệ chất đạm cần thiết trong khẩu phần ăn của người già là?", o: ["15%", "20%", "25%", "30%"], c: 0 },
+        { s: "Lão khoa", q: "Tác dụng phụ thường gặp của Digoxin ở người già khi trị suy tim?", o: ["Tụt huyết áp", "Giảm thèm ăn", "Mạch nhanh", "Mẩn ngứa"], c: 1 },
+        { s: "Lão khoa", q: "Lý do người già không nên tập luyện mạnh lúc 4-6h sáng?", o: ["Thân nhiệt giảm", "Huyết áp tăng cao", "Hormon giảm", "Dễ béo phì"], c: 1 },
+        { s: "Lão khoa", q: "Vitamin quan trọng nhất để chống lão hóa cho người già?", o: ["Vitamin B1", "Vitamin C, E", "Vitamin D", "Vitamin A"], c: 1 },
+        { s: "Lão khoa", q: "Táo bón ở người già chủ yếu do thiếu chất gì?", o: ["Đạm", "Chất xơ", "Chất béo", "Canxi"], c: 1 },
+        { s: "Lão khoa", q: "Hệ thống cơ quan nào bị lão hóa sớm nhất?", o: ["Tiêu hóa", "Thị giác/Thính giác", "Tim mạch", "Xương khớp"], c: 1 },
+        { s: "Lão khoa", q: "Mất ngủ ở người già thường do?", o: ["Ngủ ngày quá nhiều", "Bệnh lý & Thuốc", "Ít vận động", "Tất cả đúng"], c: 3 },
+        { s: "Lão khoa", q: "Lượng nước cần cung cấp mỗi ngày cho người già khoảng?", o: ["1 lít", "1.5 - 2 lít", "3 lít", "Càng ít càng tốt"], c: 1 },
+        { s: "Lão khoa", q: "Ở người già, thuốc hấp thu tốt hơn ở môi trường?", o: ["Acid", "Kiềm", "Trung tính", "Không thay đổi"], c: 1 },
+        { s: "Lão khoa", q: "Theo chương trình mục tiêu quốc gia 2020, tuổi thọ người Việt là?", o: ["72", "73", "74", "75"], c: 3 },
+        { s: "Lão khoa", q: "Sự thay đổi tâm lý thường thấy ở người già?", o: ["Vui tươi", "Hay quên, dễ tủi thân", "Năng nổ", "Quyết đoán"], c: 1 },
+        { s: "Lão khoa", q: "Người cao tuổi VN tập trung sinh sống chủ yếu ở?", o: ["Thành phố", "Nông thôn", "Vùng cao", "Hải đảo"], c: 1 },
+        { s: "Lão khoa", q: "Khám sức khỏe cho người già nên định kỳ mấy tháng?", o: ["3 tháng", "6 tháng", "12 tháng", "24 tháng"], c: 1 },
+        { s: "Lão khoa", q: "Đặc điểm lão hóa là?", o: ["Đồng tốc", "Không đồng đồng thời, đồng tốc", "Chỉ ở nam giới", "Chỉ ở nữ giới"], c: 1 },
+
+        // NCKH Điều dưỡng (19-34)
+        { s: "NCKH", q: "Mục tiêu chính của thử nghiệm lâm sàng là?", o: ["Thử trên chuột", "Đánh giá an toàn và hiệu quả", "Khảo sát cộng đồng", "Bán thuốc"], c: 1 },
+        { s: "NCKH", q: "Tính khả thi trong nghiên cứu điều dưỡng nghĩa là?", o: ["Kết quả hay", "Đủ nguồn lực & thời gian thực hiện", "Nổi tiếng", "Tiết kiệm"], c: 1 },
+        { s: "NCKH", q: "Đạo văn (Plagiarism) là hành vi?", o: ["Viết sai", "Dùng ý tưởng người khác không trích dẫn", "Dùng tài liệu cũ", "In ấn sai"], c: 1 },
+        { s: "NCKH", q: "Biến độc lập trong nghiên cứu là biến?", o: ["Kết quả", "Tác nhân gây thay đổi", "Biến hằng số", "Biến ảo"], c: 1 },
+        { s: "NCKH", q: "GCP (Good Clinical Practice) là tiêu chuẩn gì?", o: ["Sản xuất thuốc", "Thực hành lâm sàng tốt", "Kiểm nghiệm", "Bảo quản"], c: 1 },
+        { s: "NCKH", q: "Cấu trúc đề cương NCKH bắt đầu bằng phần nào?", o: ["Kết quả", "Đặt vấn đề", "Phương pháp", "Bàn luận"], c: 1 },
+        { s: "NCKH", q: "Thử nghiệm lâm sàng pha 1 thường thực hiện trên?", o: ["Người bệnh nặng", "Người khỏe mạnh tình nguyện", "Trẻ em", "Phụ nữ có thai"], c: 1 },
+        { s: "NCKH", q: "Nghiên cứu mô tả dùng để làm gì?", o: ["Tìm nguyên nhân", "Mô tả thực trạng", "Can thiệp", "Dự báo"], c: 1 },
+        { s: "NCKH", q: "Sự đồng ý tham gia nghiên cứu phải dựa trên?", o: ["Ép buộc", "Văn bản tự nguyện (IC)", "Lời nói suông", "Không cần hỏi"], c: 1 },
+        { s: "NCKH", q: "Biến định tính dùng để làm gì?", o: ["Tính trung bình", "Phân loại tính chất", "Đo chiều cao", "Đo cân nặng"], c: 1 },
+        { s: "NCKH", q: "Chữ F trong tiêu chí FINER của câu hỏi nghiên cứu là?", o: ["Fast", "Feasible (Khả thi)", "Final", "Functional"], c: 1 },
+        { s: "NCKH", q: "Đạo đức nghiên cứu phải được đảm bảo ở giai đoạn nào?", o: ["Lúc đầu", "Lúc cuối", "Xuyên suốt quá trình", "Chỉ khi công bố"], c: 2 },
+        { s: "NCKH", q: "Nghiên cứu bệnh chứng thuộc loại nghiên cứu nào?", o: ["Mô tả", "Phân tích", "Can thiệp", "Cơ bản"], c: 1 },
+        { s: "NCKH", q: "Cỡ mẫu nghiên cứu càng lớn thì?", o: ["Sai số càng tăng", "Sai số càng giảm/độ tin cậy tăng", "Càng khó viết", "Càng tốn ít tiền"], c: 1 },
+        { s: "NCKH", q: "Phương pháp chọn mẫu ngẫu nhiên đơn giúp?", o: ["Chọn người quen", "Mọi đối tượng có cơ hội ngang nhau", "Chọn người giàu", "Chọn người khỏe"], c: 1 },
+        { s: "NCKH", q: "Mục đích của việc tổng quan tài liệu?", o: ["Để cho dài bài", "Tìm khoảng trống nghiên cứu", "Chép lại bài cũ", "Quảng cáo"], c: 1 },
+
+        // Cộng đồng (35-50)
+        { s: "Cộng đồng", q: "Bước đầu tiên của quá trình thay đổi hành vi sức khỏe là?", o: ["Chưa quan tâm", "Quan tâm", "Chuẩn bị", "Hành động"], c: 0 },
+        { s: "Cộng đồng", q: "Tiêm chủng vaccine thuộc dự phòng cấp mấy?", o: ["Cấp 1", "Cấp 2", "Cấp 3", "Cấp 4"], c: 0 },
+        { s: "Cộng đồng", q: "BCG là vaccine phòng bệnh gì?", o: ["Bại liệt", "Lao", "Sởi", "Uốn ván"], c: 1 },
+        { s: "Cộng đồng", q: "Alma Ata 1978 đưa ra bao nhiêu nội dung CSSK ban đầu?", o: ["8", "10", "12", "14"], c: 0 },
+        { s: "Cộng đồng", q: "Đơn vị cơ bản của điều dưỡng cộng đồng là?", o: ["Cá nhân", "Gia đình", "Xóm làng", "Bệnh viện"], c: 1 },
+        { s: "Cộng đồng", q: "Mục tiêu dự phòng cấp 2 là gì?", o: ["Ngăn bệnh phát sinh", "Phát hiện sớm & điều trị kịp thời", "Phục hồi chức năng", "Xóa sổ bệnh"], c: 1 },
+        { s: "Cộng đồng", q: "Vaccine BCG tốt nhất nên tiêm khi nào?", o: ["Lúc 1 tuổi", "Tháng thứ 2", "Trong vòng 1 tháng sau sinh", "Lúc đi học"], c: 2 },
+        { s: "Cộng đồng", q: "Giáo dục sức khỏe nhằm mục tiêu chính là?", o: ["Bán thuốc", "Thay đổi hành vi sức khỏe", "Dọa bệnh nhân", "Kiếm tiền"], c: 1 },
+        { s: "Cộng đồng", q: "Tỷ lệ IMR trong cộng đồng phản ánh gì?", o: ["Tử vong mẹ", "Tử vong trẻ < 1 tuổi", "Tỷ lệ sinh", "Tỷ lệ già hóa"], c: 1 },
+        { s: "Cộng đồng", q: "Chẩn đoán cộng đồng dựa trên?", o: ["Xét nghiệm 1 người", "Số liệu dịch tễ số đông", "Cảm giác bác sĩ", "Tin đồn"], c: 1 },
+        { s: "Cộng đồng", q: "Nguồn nước sạch thuộc cấp dự phòng nào?", o: ["Cấp 1", "Cấp 2", "Cấp 3", "Đặc biệt"], c: 0 },
+        { s: "Cộng đồng", q: "Kỹ năng truyền thông quan trọng nhất của điều dưỡng?", o: ["Nói nhanh", "Lắng nghe thấu cảm", "Viết báo cáo", "Chụp ảnh"], c: 1 },
+        { s: "Cộng đồng", q: "Dịch tễ học nghiên cứu về?", o: ["Bào chế", "Phân bố & yếu tố quyết định bệnh", "Luật y tế", "Phẫu thuật"], c: 1 },
+        { s: "Cộng đồng", q: "Bệnh lây qua đường tiêu hóa phổ biến ở cộng đồng?", o: ["Cúm", "Tiêu chảy/Tả", "Sởi", "HIV"], c: 1 },
+        { s: "Cộng đồng", q: "Vai trò của cộng đồng trong y tế là?", o: ["Chờ đợi", "Chủ động tham gia", "Chỉ đóng phí", "Không quan tâm"], c: 1 },
+        { s: "Cộng đồng", q: "Dự phòng cấp 3 tập trung vào?", o: ["Tiêm phòng", "Phục hồi chức năng & giảm tàn phế", "Tầm soát bệnh", "Ăn uống sạch"], c: 1 }
+    ];
+
+    let currentQuiz = [], userAns = [], curIdx = 0, timer, timeLeft = 1800;
+
+    function nav(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
+        document.getElementById(id).classList.add('active-section');
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById('btn-'+id)?.classList.add('active');
+        if(id === 'bank') renderBank();
+        if(id !== 'quiz') clearInterval(timer);
+    }
+
+    function startQuiz() {
+        currentQuiz = [...data].sort(() => 0.5 - Math.random()).slice(0, 25);
+        userAns = new Array(25).fill(null);
+        curIdx = 0; timeLeft = 1800;
+        document.getElementById('quiz-start').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'none';
+        document.getElementById('quiz-content').style.display = 'block';
+        renderQ(); startTimer();
+    }
+
+    function startTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => {
+            timeLeft--;
+            let m = Math.floor(timeLeft/60), s = timeLeft%60;
+            document.getElementById('timer').innerText = `${m}:${s<10?'0'+s:s}`;
+            if(timeLeft<=0) finishQuiz();
+        }, 1000);
+    }
+
+    function renderQ() {
+        const q = currentQuiz[curIdx];
+        document.getElementById('q-number').innerText = curIdx + 1;
+        let html = `<h4><span class="subject-tag">${q.s}</span> ${q.q}</h4>`;
+        q.o.forEach((opt, i) => {
+            html += `<button class="opt-btn ${userAns[curIdx]===i?'selected':''}" onclick="pick(${i})">${String.fromCharCode(65+i)}. ${opt}</button>`;
+        });
+        document.getElementById('q-container').innerHTML = html;
+        document.getElementById('prev-btn').style.visibility = curIdx===0?'hidden':'visible';
+        document.getElementById('next-btn').style.display = curIdx===24?'none':'block';
+        document.getElementById('submit-btn').style.display = curIdx===24?'block':'none';
+    }
+
+    function pick(i) { userAns[curIdx] = i; renderQ(); }
+    function changeQ(dir) { curIdx += dir; renderQ(); }
+
+    function finishQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        currentQuiz.forEach((q, i) => { if(userAns[i] === q.c) score++; });
+        document.getElementById('quiz-content').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'block';
+        let final = (score/25*10).toFixed(1);
+        document.getElementById('score-display').innerText = `Kết quả: ${final}/10 điểm (${score}/25 câu)`;
+        let adv = final >= 8 ? "Xuất sắc Thanh ơi! Bạn sẽ là một Điều dưỡng viên giỏi chuyên môn." : (final >= 5 ? "Khá tốt! Hãy đọc lại kho câu hỏi để chắc chắn hơn nhé." : "Cần cố gắng thêm Thanh nhé! Điều dưỡng cần sự tỉ mỉ, hãy ôn lại nào.");
+        document.getElementById('advice-display').innerText = adv;
+    }
+
+    function renderBank() {
+        let html = "";
+        data.forEach((q, i) => {
+            html += `<div class="bank-item"><strong>Câu ${i+1}: [${q.s}]</strong> ${q.q}<div class="ans-text">✓ Đáp án: ${q.o[q.c]}</div></div>`;
+        });
+        document.getElementById('bank-list').innerHTML = html;
+    }
+</script>
+</body>
+</html>
